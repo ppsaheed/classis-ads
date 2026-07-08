@@ -123,9 +123,12 @@ document.addEventListener("DOMContentLoaded", () => {
         const cost = quantity * PRICE_PER_STICKER;
         modalPaymentAmount.innerText = `₹${cost}`;
         
+        // Encrypt the phone number using AES before sending it as the UPI transaction note (tn)
+        const secretKey = "ClassisAdsSecretKey";
+        const encryptedPhone = CryptoJS.AES.encrypt(phone, secretKey).toString();
+        
         // Construct dynamic UPI URL with the dynamic quantity/cost and reference note
-        const note = phone;
-        const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_PA)}&pn=${encodeURIComponent(MERCHANT_PN)}&am=${encodeURIComponent(cost)}&cu=${encodeURIComponent(CURRENCY)}&tn=${encodeURIComponent(note)}`;
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_PA)}&pn=${encodeURIComponent(MERCHANT_PN)}&am=${encodeURIComponent(cost)}&cu=${encodeURIComponent(CURRENCY)}&tn=${encodeURIComponent(encryptedPhone)}`;
         
         // Set Mobile Tap-to-Pay URL
         btnUpiPay.href = upiUrl;
