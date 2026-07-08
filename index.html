@@ -68,22 +68,30 @@
                     <span class="error-msg" id="phoneError">Please enter a valid 10-digit phone number.</span>
                 </div>
 
+                <div class="input-group">
+                    <label for="stickerQty">Sticker Quantity (Min: 500)</label>
+                    <div class="input-wrapper">
+                        <input type="number" id="stickerQty" value="500" min="500" step="50" autocomplete="off" style="padding-left: 16px;">
+                    </div>
+                    <span class="error-msg" id="qtyError">Minimum order quantity is 500 stickers.</span>
+                </div>
+
                 <div class="price-summary">
                     <div class="summary-line">
-                        <span>500 Stickers x ₹1</span>
-                        <span>₹500.00</span>
+                        <span id="summaryStickerText">500 Stickers x ₹1</span>
+                        <span id="summaryStickerCost">₹500.00</span>
                     </div>
                     <div class="summary-line total-line">
                         <span>Total Amount</span>
-                        <span>₹500.00</span>
+                        <span id="summaryTotalCost">₹500.00</span>
                     </div>
                 </div>
 
                 <!-- Buy Now CTA Button -->
                 <button type="button" class="btn btn-buy-now" id="btnBuyNow">
-                    <i class="fa-solid fa-bolt"></i> BUY NOW (₹500)
+                    <i class="fa-solid fa-bolt"></i> BUY NOW (<span id="btnCostText">₹500</span>)
                 </button>
-                <div class="sub-cta-text">500 Stickers = ₹500 Only</div>
+                <div class="sub-cta-text" id="subCtaText">500 Stickers = ₹500 Only</div>
             </div>
         </section>
 
@@ -159,7 +167,7 @@
                         </div>
                     </div>
                     
-                    <div class="payment-amount">₹500</div>
+                    <div class="payment-amount" id="modalPaymentAmount">₹500</div>
                     <p class="payment-note">Linked to WhatsApp: <strong id="lblLinkedPhone"></strong></p>
                     
                     <!-- Tap to Pay button (works directly on mobile) -->

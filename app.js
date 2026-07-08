@@ -6,9 +6,19 @@ document.addEventListener("DOMContentLoaded", () => {
     const phoneNumberInput = document.getElementById("phoneNumber");
     const phoneError = document.getElementById("phoneError");
     
+    const stickerQtyInput = document.getElementById("stickerQty");
+    const qtyError = document.getElementById("qtyError");
+    
+    const summaryStickerText = document.getElementById("summaryStickerText");
+    const summaryStickerCost = document.getElementById("summaryStickerCost");
+    const summaryTotalCost = document.getElementById("summaryTotalCost");
+    const btnCostText = document.getElementById("btnCostText");
+    const subCtaText = document.getElementById("subCtaText");
+    
     const paymentModal = document.getElementById("paymentModal");
     const btnModalClose = document.getElementById("btnModalClose");
     const lblLinkedPhone = document.getElementById("lblLinkedPhone");
+    const modalPaymentAmount = document.getElementById("modalPaymentAmount");
     const btnUpiPay = document.getElementById("btnUpiPay");
     const upiQrImg = document.getElementById("upiQrImg");
     const qrSpinner = document.getElementById("qrSpinner");
@@ -16,8 +26,8 @@ document.addEventListener("DOMContentLoaded", () => {
     // Constants
     const UPI_PA = "mercyjacob835@oksbi";
     const MERCHANT_PN = "CLASSIS ADS";
-    const AMOUNT = "500";
     const CURRENCY = "INR";
+    const PRICE_PER_STICKER = 1;
 
     // Validate phone number (10-digit check)
     function validatePhone(phone) {
@@ -25,13 +35,36 @@ document.addEventListener("DOMContentLoaded", () => {
         return regex.test(phone);
     }
 
-    // Input formatting (only numbers)
+    // Validate quantity (min 500 check)
+    function validateQuantity(qty) {
+        const qtyVal = parseInt(qty, 10);
+        return !isNaN(qtyVal) && qtyVal >= 500;
+    }
+
+    // Update prices in real-time
+    function updatePrices() {
+        const qtyVal = parseInt(stickerQtyInput.value, 10);
+        if (validateQuantity(qtyVal)) {
+            const cost = qtyVal * PRICE_PER_STICKER;
+            summaryStickerText.innerText = `${qtyVal} Stickers x ₹${PRICE_PER_STICKER}`;
+            summaryStickerCost.innerText = `₹${cost.toFixed(2)}`;
+            summaryTotalCost.innerText = `₹${cost.toFixed(2)}`;
+            btnCostText.innerText = `₹${cost}`;
+            subCtaText.innerText = `${qtyVal} Stickers = ₹${cost} Only`;
+            
+            qtyError.style.display = "none";
+            stickerQtyInput.parentElement.style.borderColor = "var(--border-color)";
+        } else {
+            qtyError.style.display = "block";
+            stickerQtyInput.parentElement.style.borderColor = "#e53e3e";
+        }
+    }
+
+    // Input formatting for phone (only numbers)
     phoneNumberInput.addEventListener("input", (e) => {
         let value = e.target.value;
-        // Strip non-digits
         e.target.value = value.replace(/\D/g, "");
         
-        // Hide error message if user starts typing a valid pattern
         if (e.target.value.length === 10 && validatePhone(e.target.value)) {
             phoneError.style.display = "none";
             phoneNumberInput.parentElement.style.borderColor = "var(--whatsapp-green)";
@@ -40,28 +73,59 @@ document.addEventListener("DOMContentLoaded", () => {
         }
     });
 
+    // Event listener for quantity changes
+    stickerQtyInput.addEventListener("input", updatePrices);
+    stickerQtyInput.addEventListener("change", () => {
+        // Enforce min value on change
+        let qtyVal = parseInt(stickerQtyInput.value, 10);
+        if (isNaN(qtyVal) || qtyVal < 500) {
+            stickerQtyInput.value = 500;
+            updatePrices();
+        }
+    });
+
     // Buy Now CTA Click Handler
     btnBuyNow.addEventListener("click", () => {
         const phoneVal = phoneNumberInput.value.trim();
+        const qtyVal = parseInt(stickerQtyInput.value, 10);
         
+        let hasError = false;
+
         if (!validatePhone(phoneVal)) {
             phoneError.style.display = "block";
             phoneNumberInput.parentElement.style.borderColor = "#e53e3e";
             phoneNumberInput.focus();
-            return;
+            hasError = true;
+        } else {
+            phoneError.style.display = "none";
         }
 
-        phoneError.style.display = "none";
-        openPaymentModal(phoneVal);
+        if (!validateQuantity(qtyVal)) {
+            qtyError.style.display = "block";
+            stickerQtyInput.parentElement.style.borderColor = "#e53e3e";
+            if (!hasError) {
+                stickerQtyInput.focus();
+            }
+            hasError = true;
+        } else {
+            qtyError.style.display = "none";
+        }
+
+        if (hasError) return;
+
+        openPaymentModal(phoneVal, qtyVal);
     });
 
     // Open Payment Modal
-    function openPaymentModal(phone) {
+    function openPaymentModal(phone, quantity) {
         lblLinkedPhone.innerText = "+91 " + phone;
         
-        // Construct dynamic UPI URL: tn parameter holds the reference tracking note (phone number)
+        const cost = quantity * PRICE_PER_STICKER;
+        modalPaymentAmount.innerText = `₹${cost}`;
+        
+        // Construct dynamic UPI URL with the dynamic quantity/cost and reference note
         const note = phone;
-        const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_PA)}&pn=${encodeURIComponent(MERCHANT_PN)}&am=${encodeURIComponent(AMOUNT)}&cu=${encodeURIComponent(CURRENCY)}&tn=${encodeURIComponent(note)}`;
+        const upiUrl = `upi://pay?pa=${encodeURIComponent(UPI_PA)}&pn=${encodeURIComponent(MERCHANT_PN)}&am=${encodeURIComponent(cost)}&cu=${encodeURIComponent(CURRENCY)}&tn=${encodeURIComponent(note)}`;
         
         // Set Mobile Tap-to-Pay URL
         btnUpiPay.href = upiUrl;
