@@ -1,0 +1,59 @@
+# Environment files (secrets)
+.env
+.env.local
+.env.*
+
+# Python caches and bytecode
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+.ipynb_checkpoints/
+
+# Virtual environments
+venv/
+.venv/
+env/
+ENV/
+lib/
+lib64/
+parts/
+sdist/
+var/
+eggs/
+develop-eggs/
+downloads/
+
+# Operating system files
+.DS_Store
+.DS_Store?
+._*
+.Spotlight-V100
+.Trashes
+ehthumbs.db
+Thumbs.db
+
+# IDEs/Editors
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Generated videos & test outputs from the Veo script
+video_*.mp4
+test_out.mp4
+test_out_*.mp4
+*.log
+
+ai_studio_code.py
+marketing.pdf
+p4.md
+p1.md
+qr-code.png
+test_gen.py
+p2.md 
+readme.txt
+website_mobile_landing.md
+marketing.md
+p3.md
+script.txt

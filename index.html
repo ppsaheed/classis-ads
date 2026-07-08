@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Classis Ads - WhatsApp QR Order Stickers for Water Suppliers</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;600;800&family=Inter:wght@400;500;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Custom Style -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Main Container: Mobile Frame on Desktop, Fullscreen on Mobile -->
+    <div class="app-container">
+        
+        <!-- Header -->
+        <header class="app-header">
+            <div class="logo">
+                <span class="logo-bold">CLASSIS</span> <span class="logo-accent">ADS</span>
+            </div>
+            <div class="header-tagline">Custom QR Stickers for Water Suppliers</div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero-section">
+            <div class="hero-image-wrapper">
+                <img src="hero_banner.png" alt="Scanning QR sticker on 20L Water Bottle" class="hero-image">
+                <div class="hero-overlay"></div>
+            </div>
+            <div class="hero-content">
+                <h1 class="main-headline">
+                    SELL MORE WATER <br>
+                    <span class="highlight-blue">WITH QR ORDER STICKERS</span>
+                </h1>
+                <p class="subheading">
+                    Customers simply scan the sticker and order instantly on WhatsApp.
+                </p>
+            </div>
+        </section>
+
+        <!-- Price Highlight Badge -->
+        <section class="price-section">
+            <div class="price-badge">
+                <div class="badge-label">OFFER PRICE</div>
+                <div class="price-val">₹1</div>
+                <div class="price-unit">PER STICKER</div>
+                <div class="min-order">Minimum Order: 500 Nos</div>
+            </div>
+        </section>
+
+        <!-- Order Form & Interactive UPI CTA -->
+        <section class="order-form-section">
+            <div class="card order-card">
+                <h3><i class="fa-solid fa-cart-shopping"></i> Order Your QR Stickers</h3>
+                <p class="card-desc">Enter your phone number to link your custom QR codes, then click Buy Now to complete payment.</p>
+                
+                <div class="input-group">
+                    <label for="phoneNumber">WhatsApp Number for QR Orders</label>
+                    <div class="input-wrapper">
+                        <span class="country-code">+91</span>
+                        <input type="tel" id="phoneNumber" placeholder="Enter 10-digit mobile number" maxlength="10" autocomplete="off">
+                    </div>
+                    <span class="error-msg" id="phoneError">Please enter a valid 10-digit phone number.</span>
+                </div>
+
+                <div class="price-summary">
+                    <div class="summary-line">
+                        <span>500 Stickers x ₹1</span>
+                        <span>₹500.00</span>
+                    </div>
+                    <div class="summary-line total-line">
+                        <span>Total Amount</span>
+                        <span>₹500.00</span>
+                    </div>
+                </div>
+
+                <!-- Buy Now CTA Button -->
+                <button type="button" class="btn btn-buy-now" id="btnBuyNow">
+                    <i class="fa-solid fa-bolt"></i> BUY NOW (₹500)
+                </button>
+                <div class="sub-cta-text">500 Stickers = ₹500 Only</div>
+            </div>
+        </section>
+
+        <!-- Features Grid -->
+        <section class="features-section">
+            <h2 class="section-title">Why QR Order Stickers?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-bolt"></i></div>
+                    <h4>Instant WhatsApp Orders</h4>
+                    <p>No phone calls, website signups, or app downloads. Just one tap ordering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-qrcode"></i></div>
+                    <h4>Just Scan & Order</h4>
+                    <p>Sticker placed on dispenser or jar allows direct, frictionless ordering.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-truck-fast"></i></div>
+                    <h4>Faster Repeat Orders</h4>
+                    <p>Speeds up repeat cycles, boosting retention and customer loyalty.</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon"><i class="fa-solid fa-droplet"></i></div>
+                    <h4>Waterproof Vinyl Sticker</h4>
+                    <p>Made from high-grade waterproof material to withstand moisture and condensation.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Trust Badges -->
+        <section class="trust-section">
+            <div class="trust-badges">
+                <div class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> Waterproof</div>
+                <div class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> UV Printed</div>
+                <div class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> Strong Adhesive</div>
+                <div class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> Premium Finish</div>
+                <div class="trust-badge-item"><i class="fa-solid fa-circle-check"></i> Custom QR Included</div>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer class="app-footer">
+            <div class="footer-logo">CLASSIS ADS</div>
+            <p class="footer-desc">Custom QR Stickers for Water Suppliers</p>
+            <div class="footer-services">
+                <span>Bulk Orders</span> &bull; 
+                <span>Fast Dispatch</span> &bull; 
+                <span>Pan India Delivery</span>
+            </div>
+        </footer>
+
+        <!-- WhatsApp Floating CTA -->
+        <a href="https://api.whatsapp.com/send?phone=917994759113&text=hi" class="whatsapp-float" target="_blank" rel="noopener noreferrer">
+            <i class="fa-brands fa-whatsapp"></i>
+            <span class="float-tooltip">Chat with us!</span>
+        </a>
+
+        <!-- Payment Modal -->
+        <div class="modal-backdrop" id="paymentModal">
+            <div class="modal-card">
+                <button class="modal-close" id="btnModalClose">&times;</button>
+                <div class="modal-header">
+                    <h3><i class="fa-solid fa-qrcode"></i> Scan or Tap to Pay</h3>
+                    <p class="modal-subtitle">Pay securely via any UPI App (Google Pay, PhonePe, Paytm, etc.)</p>
+                </div>
+                <div class="modal-body">
+                    <!-- Dynamic UPI QR Code Placeholder -->
+                    <div class="qr-container">
+                        <img id="upiQrImg" src="" alt="UPI Payment QR Code" class="upi-qr-code">
+                        <div class="qr-spinner" id="qrSpinner">
+                            <i class="fa-solid fa-circle-notch fa-spin"></i>
+                        </div>
+                    </div>
+                    
+                    <div class="payment-amount">₹500</div>
+                    <p class="payment-note">Linked to WhatsApp: <strong id="lblLinkedPhone"></strong></p>
+                    
+                    <!-- Tap to Pay button (works directly on mobile) -->
+                    <a href="#" class="btn btn-upi-pay" id="btnUpiPay">
+                        <i class="fa-solid fa-mobile-screen-button"></i> TAP TO PAY VIA UPI APP
+                    </a>
+                    
+                    <div class="upi-details">
+                        <p>UPI ID: <strong>mercyjacob835@oksbi</strong></p>
+                        <p>Merchant: <strong>CLASSIS ADS</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- JS Logic -->
+    <script src="app.js"></script>
+</body>
+</html>

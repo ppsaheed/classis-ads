@@ -1,0 +1,691 @@
+/* CSS Styling for Classis Ads Landing Page */
+
+/* Base & Typography */
+:root {
+    --primary-blue: #2B6CB0;
+    --primary-blue-dark: #1A365D;
+    --primary-blue-light: #EBF8FF;
+    --whatsapp-green: #25D366;
+    --whatsapp-green-dark: #128C7E;
+    --yellow-accent: #ECC94B;
+    --yellow-accent-dark: #D69E2E;
+    --bg-dark: #0f172a;
+    --card-bg: #ffffff;
+    --text-main: #2D3748;
+    --text-muted: #718096;
+    --border-color: #E2E8F0;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: var(--bg-dark);
+    color: var(--text-main);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    overflow-x: hidden;
+    background-image: 
+        radial-gradient(at 0% 0%, rgba(43, 108, 176, 0.2) 0px, transparent 50%),
+        radial-gradient(at 100% 100%, rgba(37, 211, 102, 0.1) 0px, transparent 50%);
+}
+
+/* App Container - Optimized for 9:16 vertical on desktop, native on mobile */
+.app-container {
+    width: 100%;
+    max-width: 450px; /* Mobile width constraint on desktop */
+    min-height: 100vh;
+    background-color: #f8fafc;
+    box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+@media (min-width: 450px) {
+    .app-container {
+        min-height: 92vh;
+        max-height: 92vh;
+        border-radius: 24px;
+        margin: 20px 0;
+        border: 6px solid #1e293b;
+    }
+    
+    /* Custom scrollbar for desktop mobile-frame */
+    .app-container::-webkit-scrollbar {
+        width: 6px;
+    }
+    .app-container::-webkit-scrollbar-track {
+        background: #f1f5f9;
+        border-radius: 0 18px 18px 0;
+    }
+    .app-container::-webkit-scrollbar-thumb {
+        background: #cbd5e1;
+        border-radius: 3px;
+    }
+}
+
+/* Header */
+.app-header {
+    background-color: #ffffff;
+    padding: 16px 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    position: sticky;
+    top: 0;
+    z-index: 10;
+}
+
+.logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 22px;
+    font-weight: 800;
+    letter-spacing: 1px;
+}
+
+.logo-bold {
+    color: var(--primary-blue-dark);
+}
+
+.logo-accent {
+    color: var(--whatsapp-green);
+}
+
+.header-tagline {
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 2px;
+}
+
+/* Hero Section */
+.hero-section {
+    position: relative;
+    background-color: #ffffff;
+}
+
+.hero-image-wrapper {
+    position: relative;
+    width: 100%;
+    height: 280px;
+    overflow: hidden;
+}
+
+.hero-image {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center;
+    transition: transform 0.5s ease;
+}
+
+.hero-image-wrapper:hover .hero-image {
+    transform: scale(1.05);
+}
+
+.hero-overlay {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background: linear-gradient(to top, #ffffff, transparent);
+}
+
+.hero-content {
+    padding: 15px 20px 20px 20px;
+    text-align: center;
+}
+
+.main-headline {
+    font-family: 'Outfit', sans-serif;
+    font-size: 26px;
+    font-weight: 800;
+    line-height: 1.2;
+    color: var(--primary-blue-dark);
+    margin-bottom: 8px;
+}
+
+.highlight-blue {
+    background: linear-gradient(120deg, #3182ce 0%, #2b6cb0 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+}
+
+.subheading {
+    font-size: 14px;
+    color: var(--text-muted);
+    line-height: 1.5;
+    padding: 0 10px;
+}
+
+/* Price Section */
+.price-section {
+    display: flex;
+    justify-content: center;
+    padding: 10px 20px;
+}
+
+.price-badge {
+    background-color: var(--yellow-accent);
+    color: var(--primary-blue-dark);
+    padding: 15px 30px;
+    border-radius: 16px;
+    text-align: center;
+    width: 100%;
+    max-width: 320px;
+    box-shadow: 0 10px 15px -3px rgba(214, 158, 46, 0.3);
+    border: 2px dashed var(--yellow-accent-dark);
+    position: relative;
+    overflow: hidden;
+}
+
+.price-badge::before {
+    content: '';
+    position: absolute;
+    top: -50%;
+    left: -50%;
+    width: 200%;
+    height: 200%;
+    background: linear-gradient(45deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+    transform: rotate(45deg);
+    animation: shine 4s infinite;
+}
+
+@keyframes shine {
+    0% { transform: translate(-30%, -30%) rotate(45deg); }
+    100% { transform: translate(130%, 130%) rotate(45deg); }
+}
+
+.badge-label {
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+    color: var(--yellow-accent-dark);
+    margin-bottom: 2px;
+}
+
+.price-val {
+    font-family: 'Outfit', sans-serif;
+    font-size: 46px;
+    font-weight: 800;
+    line-height: 1;
+}
+
+.price-unit {
+    font-weight: 700;
+    font-size: 14px;
+    letter-spacing: 0.5px;
+    margin-top: -2px;
+}
+
+.min-order {
+    font-size: 11px;
+    font-weight: 600;
+    margin-top: 6px;
+    opacity: 0.9;
+}
+
+/* Cards Base */
+.card {
+    background-color: var(--card-bg);
+    border-radius: 18px;
+    padding: 20px;
+    margin: 15px 20px;
+    box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+    border: 1px solid var(--border-color);
+}
+
+.card h3 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--primary-blue-dark);
+    font-size: 18px;
+    margin-bottom: 6px;
+}
+
+.card-desc {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+    margin-bottom: 15px;
+}
+
+/* Form Styles */
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--primary-blue-dark);
+    margin-bottom: 6px;
+}
+
+.input-wrapper {
+    display: flex;
+    align-items: center;
+    border: 2px solid var(--border-color);
+    border-radius: 10px;
+    background-color: #f8fafc;
+    overflow: hidden;
+    transition: border-color 0.2s ease;
+}
+
+.input-wrapper:focus-within {
+    border-color: var(--primary-blue);
+}
+
+.country-code {
+    padding: 12px 14px;
+    background-color: #edf2f7;
+    font-weight: 700;
+    color: var(--text-main);
+    border-right: 1px solid var(--border-color);
+}
+
+.input-wrapper input {
+    flex: 1;
+    border: none;
+    outline: none;
+    padding: 12px 14px;
+    font-size: 16px;
+    font-weight: 600;
+    background: transparent;
+    color: var(--text-main);
+}
+
+.error-msg {
+    display: none;
+    font-size: 11px;
+    color: #e53e3e;
+    font-weight: 600;
+    margin-top: 4px;
+}
+
+/* Price Summary */
+.price-summary {
+    background-color: #f7fafc;
+    border-radius: 10px;
+    padding: 12px;
+    margin-bottom: 15px;
+    font-size: 13px;
+    border: 1px solid var(--border-color);
+}
+
+.summary-line {
+    display: flex;
+    justify-content: space-between;
+    margin-bottom: 6px;
+    color: var(--text-muted);
+}
+
+.summary-line:last-child {
+    margin-bottom: 0;
+}
+
+.total-line {
+    font-weight: 700;
+    color: var(--primary-blue-dark);
+    border-top: 1px dashed var(--border-color);
+    padding-top: 6px;
+    margin-top: 6px;
+}
+
+/* Buttons */
+.btn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    width: 100%;
+    padding: 14px;
+    font-size: 16px;
+    font-weight: 700;
+    text-decoration: none;
+    border-radius: 12px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+.btn-buy-now {
+    background-color: var(--whatsapp-green);
+    color: #ffffff;
+    box-shadow: 0 10px 15px -3px rgba(37, 211, 102, 0.3);
+}
+
+.btn-buy-now:hover {
+    background-color: var(--whatsapp-green-dark);
+    transform: translateY(-2px);
+}
+
+.btn-buy-now:active {
+    transform: translateY(0);
+}
+
+.sub-cta-text {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    font-weight: 600;
+    margin-top: 8px;
+}
+
+/* Features Section */
+.features-section {
+    padding: 10px 20px;
+}
+
+.section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    color: var(--primary-blue-dark);
+    margin-bottom: 15px;
+}
+
+.features-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 15px;
+}
+
+.feature-card {
+    background: #ffffff;
+    border-radius: 14px;
+    padding: 15px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.feature-icon {
+    background-color: var(--primary-blue-light);
+    color: var(--primary-blue);
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 18px;
+    flex-shrink: 0;
+}
+
+.feature-card h4 {
+    font-family: 'Outfit', sans-serif;
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--primary-blue-dark);
+    margin-bottom: 4px;
+}
+
+.feature-card p {
+    font-size: 12px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+/* Trust Badges */
+.trust-section {
+    background-color: #ffffff;
+    padding: 20px;
+    margin-top: 15px;
+    border-top: 1px solid var(--border-color);
+}
+
+.trust-badges {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.trust-badge-item {
+    font-size: 11px;
+    font-weight: 700;
+    background-color: var(--primary-blue-light);
+    color: var(--primary-blue-dark);
+    padding: 6px 12px;
+    border-radius: 20px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+
+.trust-badge-item i {
+    color: var(--whatsapp-green-dark);
+}
+
+/* Floating WhatsApp Button */
+.whatsapp-float {
+    position: absolute;
+    bottom: 20px;
+    right: 20px;
+    background-color: var(--whatsapp-green);
+    color: white;
+    width: 55px;
+    height: 55px;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 28px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+    z-index: 100;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+.whatsapp-float:hover {
+    transform: scale(1.1);
+    background-color: var(--whatsapp-green-dark);
+}
+
+.float-tooltip {
+    position: absolute;
+    right: 65px;
+    background-color: #1e293b;
+    color: white;
+    font-size: 11px;
+    font-weight: 600;
+    padding: 5px 10px;
+    border-radius: 6px;
+    white-space: nowrap;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.3s ease;
+    pointer-events: none;
+}
+
+.whatsapp-float:hover .float-tooltip {
+    opacity: 1;
+    visibility: visible;
+}
+
+/* Footer */
+.app-footer {
+    background-color: var(--primary-blue-dark);
+    color: #ffffff;
+    padding: 30px 20px;
+    text-align: center;
+}
+
+.footer-logo {
+    font-family: 'Outfit', sans-serif;
+    font-size: 18px;
+    font-weight: 800;
+    letter-spacing: 1px;
+    color: #ffffff;
+}
+
+.footer-desc {
+    font-size: 11px;
+    opacity: 0.7;
+    margin-top: 4px;
+}
+
+.footer-services {
+    font-size: 10px;
+    font-weight: 500;
+    opacity: 0.6;
+    margin-top: 15px;
+    display: flex;
+    justify-content: center;
+    gap: 10px;
+}
+
+/* Payment Modal */
+.modal-backdrop {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(15, 23, 42, 0.7);
+    backdrop-filter: blur(4px);
+    display: none; /* Managed by JS */
+    justify-content: center;
+    align-items: center;
+    z-index: 200;
+    padding: 20px;
+}
+
+.modal-card {
+    background-color: #ffffff;
+    border-radius: 20px;
+    padding: 24px;
+    width: 100%;
+    max-width: 380px;
+    position: relative;
+    box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.25);
+    animation: slideUp 0.3s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        transform: translateY(20px);
+        opacity: 0;
+    }
+    to {
+        transform: translateY(0);
+        opacity: 1;
+    }
+}
+
+.modal-close {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: transparent;
+    border: none;
+    font-size: 24px;
+    color: var(--text-muted);
+    cursor: pointer;
+}
+
+.modal-header {
+    text-align: center;
+    margin-bottom: 20px;
+}
+
+.modal-header h3 {
+    font-family: 'Outfit', sans-serif;
+    color: var(--primary-blue-dark);
+    font-size: 18px;
+    margin-bottom: 4px;
+}
+
+.modal-subtitle {
+    font-size: 12px;
+    color: var(--text-muted);
+}
+
+.modal-body {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+
+.qr-container {
+    width: 200px;
+    height: 200px;
+    background-color: #f7fafc;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    overflow: hidden;
+    margin-bottom: 15px;
+}
+
+.upi-qr-code {
+    width: 180px;
+    height: 180px;
+    object-fit: contain;
+}
+
+.qr-spinner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: #ffffff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    font-size: 32px;
+    color: var(--primary-blue);
+}
+
+.payment-amount {
+    font-family: 'Outfit', sans-serif;
+    font-size: 32px;
+    font-weight: 800;
+    color: var(--primary-blue-dark);
+    margin-bottom: 4px;
+}
+
+.payment-note {
+    font-size: 13px;
+    color: var(--text-muted);
+    margin-bottom: 20px;
+}
+
+.btn-upi-pay {
+    background-color: var(--primary-blue);
+    color: #ffffff;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(43, 108, 176, 0.2);
+}
+
+.btn-upi-pay:hover {
+    background-color: var(--primary-blue-dark);
+}
+
+.upi-details {
+    text-align: center;
+    font-size: 11px;
+    color: var(--text-muted);
+    line-height: 1.4;
+}
+
+.upi-details strong {
+    color: var(--text-main);
+}
